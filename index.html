@@ -366,7 +366,7 @@ const CLIENTES = {
   colombina: { titulo:"Colombina del Cauca", nombre:"COLOMBINA DEL CAUCA S A",        accent:"tru"  },
   noel:      { titulo:"Noel",                nombre:"COMPAÑIA DE GALLETAS NOEL SAS",  accent:"auto" },
 };
-const REF = { serv:"SERV IN HOUSE", etiqCat:"ETIQUETAS POR CONTRATO", mant:"CONTRATO DE MANTENIMIENTO", bk:"813520070055BK", print:"PRINTING ALL IN" };
+const REF = { serv:"SERV IN HOUSE", etiqCat:"ETIQUETAS POR CONTRATO", mant:"CONTRATO DE MANTENIMIENTO", bk:"813520070055BK", bkC:"813520070055BKWW.C", bkN:"813520070055BKWW.N", print:"PRINTING ALL IN" };
 
 /* Definición del desglose por cliente. Cada renglón: etiqueta + tipo de filtro */
 const BREAKDOWN = {
@@ -376,11 +376,13 @@ const BREAKDOWN = {
     { label:"Contrato de Codificación · MANTENIMIENTO",     by:"ref", val:REF.mant },
   ],
   colombina: [
-    { label:"Contrato · 813520070055BK", by:"ref", val:REF.bk },
+    { label:"Contrato · 813520070055BK",     by:"ref", val:REF.bk  },
+    { label:"Contrato · 813520070055BKWW.C", by:"ref", val:REF.bkC },
   ],
   noel: [
-    { label:"813520070055BK",  by:"ref", val:REF.bk },
-    { label:"PRINTING ALL IN", by:"ref", val:REF.print },
+    { label:"813520070055BK",     by:"ref", val:REF.bk  },
+    { label:"813520070055BKWW.N", by:"ref", val:REF.bkN },
+    { label:"PRINTING ALL IN",    by:"ref", val:REF.print },
   ],
 };
 
@@ -693,8 +695,8 @@ function renderClient(key){
 function critPanel(key){
   const items={
     quala:`Se toma de <code>QUALA S A</code>: referencia <code>SERV IN HOUSE</code> y categoría <code>ETIQUETAS POR CONTRATO</code> (Contrato de Etiquetas), más la referencia <code>CONTRATO DE MANTENIMIENTO</code> (Contrato de Codificación).`,
-    colombina:`Se toma de <code>COLOMBINA DEL CAUCA S A</code> únicamente la referencia <code>813520070055BK</code>.`,
-    noel:`Se toma de <code>COMPAÑIA DE GALLETAS NOEL SAS</code> las referencias <code>813520070055BK</code> y <code>PRINTING ALL IN</code>.`,
+    colombina:`Se toma de <code>COLOMBINA DEL CAUCA S A</code> las referencias <code>813520070055BK</code> (estándar) y <code>813520070055BKWW.C</code>.`,
+    noel:`Se toma de <code>COMPAÑIA DE GALLETAS NOEL SAS</code> las referencias <code>813520070055BK</code> (estándar), <code>813520070055BKWW.N</code> y <code>PRINTING ALL IN</code>.`,
   };
   return `<details class="crit"><summary><span class="chev">▶</span>Criterios de cálculo</summary>
     <div class="body">${items[key]}<br><br>
@@ -738,8 +740,8 @@ function renderResumen(){
 const TITLES={
   resumen:["Resumen consolidado","Los tres contratos en una sola vista"],
   quala:["Quala","Contrato de Etiquetas y Codificación"],
-  colombina:["Colombina del Cauca","Contrato 813520070055BK"],
-  noel:["Noel","Contratos 813520070055BK y Printing All In"],
+  colombina:["Colombina del Cauca","Contrato 813520070055BK y 813520070055BKWW.C"],
+  noel:["Noel","Contratos 813520070055BK, 813520070055BKWW.N y Printing All In"],
   guia:["Guía rápida","Cómo usar el tablero y de dónde descargar los informes"],
 };
 function renderGuia(){
