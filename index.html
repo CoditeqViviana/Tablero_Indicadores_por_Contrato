@@ -930,7 +930,8 @@ document.getElementById("autoFilter").addEventListener("input",e=>renderAutoBody
 const LS_UPD = "tablero_ultima_actualizacion";
 const LS_DATA = "tablero_datos";
 function showUpdated(d){
-  const txt = d.toLocaleString("es-CO",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const p = n => String(n).padStart(2,"0");
+  const txt = p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes());
   document.getElementById("brandUpdated").textContent = "Actualizado: "+txt;
 }
 function setUpdated(d){
